@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PURE GEM - Premium Luxury Affiliate Store. Discover timeless elegance and curated luxury products.">
+    <meta name="keywords" content="luxury, premium, affiliate, jewelry, fashion, electronics, beauty">
+    <meta name="author" content="PURE GEM">
+    <meta name="robots" content="index, follow">
+
+    <title>PURE GEM - Premium Luxury Store</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💎</text></svg>">
+
+    <!-- External Libraries (CDN) -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Application Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="light">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.pureGemApp.showPage('home')">
+                    <div class="relative">
+                        <i class="fas fa-gem text-3xl logo-icon"></i>
+                        <i class="fas fa-sparkles text-xs absolute -top-1 -right-1" style="color: #FCF6BA;"></i>
+                    </div>
+                    <span class="text-2xl logo-text gradient-text">PURE GEM</span>
+                </div>
+
+                <!-- Desktop Search -->
+                <div class="hidden md:flex flex-1 max-w-xl mx-8">
+                    <div class="relative w-full">
+                        <input type="text" id="searchInput" placeholder="Search luxury products..." 
+                               class="search-input w-full dark:text-white"
+                               onkeyup="window.pureGemApp.searchProducts()">
+                        <i class="fas fa-search absolute left-4 top-3.5 icon-gold"></i>
+                    </div>
+                </div>
+
+                <!-- Navigation Icons -->
+                <div class="flex items-center space-x-3">
+                    <button onclick="window.pureGemApp.toggleTheme()" class="p-2.5 rounded-full hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-all duration-300" aria-label="Toggle theme">
+                        <i id="themeIcon" class="fas fa-moon text-xl icon-gold"></i>
+                    </button>
+
+                    <button onclick="window.pureGemApp.showWishlistModal()" class="nav-icon p-2.5 rounded-full hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-all duration-300" id="userNavItems" aria-label="Wishlist">
+                        <i class="fas fa-heart text-xl icon-gold"></i>
+                        <span class="badge" id="wishlistCount">0</span>
+                    </button>
+
+                    <button onclick="window.pureGemApp.showCartModal()" class="nav-icon p-2.5 rounded-full hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-all duration-300" id="cartNavItem" aria-label="Shopping bag">
+                        <i class="fas fa-shopping-bag text-xl icon-gold"></i>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+
+                    <!-- User Menu -->
+                    <div class="relative" id="userMenu">
+                        <button onclick="window.pureGemApp.toggleUserDropdown()" class="flex items-center space-x-2 p-2 rounded-full hover:bg-yellow-50 dark:hover:bg-yellow-900/20 transition-all duration-300" aria-label="User menu">
+                            <i class="fas fa-user-circle text-2xl icon-gold"></i>
+                            <span id="userName" class="hidden md:inline font-medium"></span>
+                        </button>
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-52 card-bg rounded-xl shadow-xl py-2 z-50">
+                            <div id="loggedOutMenu">
+                                <button onclick="window.pureGemApp.showLoginModal()" class="w-full text-left px-4 py-2.5 transition-all">
+                                    <i class="fas fa-right-to-bracket mr-3 icon-gold"></i> Login
+                                </button>
+                                <button onclick="window.pureGemApp.showRegisterModal()" class="w-full text-left px-4 py-2.5 transition-all">
+                                    <i class="fas fa-user-plus mr-3 icon-gold"></i> Register
+                                </button>
+                            </div>
+                            <div id="loggedInMenu" style="display: none;">
+                                <button onclick="window.pureGemApp.showPage('profile')" class="w-full text-left px-4 py-2.5 transition-all">
+                                    <i class="fas fa-user-crown mr-3 icon-gold"></i> Profile
+                                </button>
+                                <button onclick="window.pureGemApp.showPage('orders')" class="w-full text-left px-4 py-2.5 transition-all">
+                                    <i class="fas fa-box-open mr-3 icon-gold"></i> My Orders
+                                </button>
+                                <button id="adminPanelBtn" onclick="window.pureGemApp.showAdminPage()" class="w-full text-left px-4 py-2.5 transition-all" style="display: none;">
+                                    <i class="fas fa-crown mr-3 icon-gold"></i> Admin Panel
+                                </button>
+                                <div class="gold-divider"></div>
+                                <button onclick="window.pureGemApp.handleLogout()" class="w-full text-left px-4 py-2.5 transition-all text-red-500">
+                                    <i class="fas fa-right-from-bracket mr-3"></i> Logout
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Search -->
+            <div class="md:hidden mt-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search luxury products..." 
+                           class="search-input w-full dark:text-white"
+                           onkeyup="window.pureGemApp.searchProducts()" id="mobileSearchInput">
+                    <i class="fas fa-search absolute left-4 top-3.5 icon-gold"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main class="pt-24 pb-12">
+
+        <!-- Home Page -->
+        <section id="homePage" class="container mx-auto px-4">
+            <!-- Hero Section -->
+            <header class="text-center py-16">
+                <div class="ornament">&#10022; &#10022; &#10022;</div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 brand-font">
+                    Welcome to <span class="gradient-text">PURE GEM</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-4" style="color: var(--text-muted-light); font-family: 'Cormorant Garamond', serif; font-style: italic;">
+                    <span class="hero-decoration">Discover timeless elegance & luxury</span>
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
+                    Curated collection of premium products crafted for those who appreciate the finer things in life
+                </p>
+                <div class="ornament">&#10022; &#10022; &#10022;</div>
+            </header>
+
+            <!-- Categories -->
+            <section class="mb-10">
+                <h2 class="text-3xl font-bold mb-6 brand-font text-center">
+                    <span class="gradient-text">Explore Categories</span>
+                </h2>
+                <div class="flex flex-wrap gap-3 justify-center" id="categoriesContainer"></div>
+            </section>
+
+            <div class="gold-divider"></div>
+
+            <!-- Products Grid -->
+            <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mt-8" id="productsGrid"></section>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="adminPage" class="container mx-auto px-4" style="display: none;">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Admin Sidebar -->
+                <aside class="lg:w-64 card-bg rounded-xl p-4 shadow-lg h-fit">
+                    <h2 class="text-xl font-bold mb-4 gradient-text brand-font">
+                        <i class="fas fa-crown mr-2"></i> Admin Panel
+                    </h2>
+                    <div class="gold-divider"></div>
+                    <nav class="space-y-2">
+                        <button onclick="window.pureGemApp.showAdminTab('products')" class="admin-tab w-full text-left px-4 py-2.5 rounded-lg transition-all" data-tab="products">
+                            <i class="fas fa-boxes-stacked mr-2 icon-gold"></i> Products
+                        </button>
+                        <button onclick="window.pureGemApp.showAdminTab('addProduct')" class="admin-tab w-full text-left px-4 py-2.5 rounded-lg transition-all" data-tab="addProduct">
+                            <i class="fas fa-circle-plus mr-2 icon-gold"></i> Add Product
+                        </button>
+                        <button onclick="window.pureGemApp.showAdminTab('categories')" class="admin-tab w-full text-left px-4 py-2.5 rounded-lg transition-all" data-tab="categories">
+                            <i class="fas fa-tags mr-2 icon-gold"></i> Categories
+                        </button>
+                        <button onclick="window.pureGemApp.showAdminTab('users')" class="admin-tab w-full text-left px-4 py-2.5 rounded-lg transition-all" data-tab="users">
+                            <i class="fas fa-users-gear mr-2 icon-gold"></i> Users
+                        </button>
+                        <button onclick="window.pureGemApp.showAdminTab('analytics')" class="admin-tab w-full text-left px-4 py-2.5 rounded-lg transition-all" data-tab="analytics">
+                            <i class="fas fa-chart-line mr-2 icon-gold"></i> Analytics
+                        </button>
+                    </nav>
+                </aside>
+
+                <!-- Admin Content -->
+                <div class="flex-1">
+                    <!-- Products Tab -->
+                    <section id="adminProductsTab" class="admin-content card-bg rounded-xl p-6 shadow-lg">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold brand-font"><span class="gradient-text">All Products</span></h3>
+                            <button onclick="window.pureGemApp.showAdminTab('addProduct')" class="btn-primary px-5 py-2.5 rounded-lg">
+                                <i class="fas fa-circle-plus mr-2"></i> Add New
+                            </button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b" style="border-color: rgba(212, 175, 55, 0.3);">
+                                        <th class="text-left py-3 px-4">Image</th>
+                                        <th class="text-left py-3 px-4">Name</th>
+                                        <th class="text-left py-3 px-4">Category</th>
+                                        <th class="text-left py-3 px-4">Price</th>
+                                        <th class="text-left py-3 px-4">Price Visible</th>
+                                        <th class="text-left py-3 px-4">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminProductsTable"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Add Product Tab -->
+                    <section id="adminAddProductTab" class="admin-content card-bg rounded-xl p-6 shadow-lg" style="display: none;">
+                        <h3 class="text-2xl font-bold mb-6 brand-font" id="productFormTitle"><span class="gradient-text">Add New Product</span></h3>
+                        <form id="productForm" onsubmit="window.pureGemApp.saveNewProduct(event)">
+                            <input type="hidden" id="editProductId">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Product Name *</label>
+                                    <input type="text" id="productName" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Category *</label>
+                                    <select id="productCategory" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Price *</label>
+                                    <input type="number" id="productPrice" step="0.01" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Original Price (Optional)</label>
+                                    <input type="number" id="productOriginalPrice" step="0.01" class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Affiliate Link *</label>
+                                    <input type="url" id="productAffiliateLink" required placeholder="https://example.com/product" class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Description *</label>
+                                    <textarea id="productDescription" rows="4" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);"></textarea>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Product Images *</label>
+                                    <div class="border-2 border-dashed rounded-lg p-8 text-center transition cursor-pointer" style="border-color: rgba(212, 175, 55, 0.4);" onclick="document.getElementById('productImages').click()">
+                                        <i class="fas fa-cloud-arrow-up text-5xl mb-3 icon-gold"></i>
+                                        <p class="text-gray-500 font-medium">Click to upload images or drag and drop</p>
+                                        <p class="text-sm text-gray-400 mt-1">Multiple images supported</p>
+                                        <input type="file" id="productImages" multiple accept="image/*" class="hidden" onchange="window.pureGemApp.handleImageUpload(event)">
+                                    </div>
+                                    <div id="imagePreviewContainer" class="flex flex-wrap gap-4 mt-4"></div>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-sm font-medium mb-2">Or Add Image URLs</label>
+                                    <div id="imageUrlInputs">
+                                        <div class="flex gap-2 mb-2">
+                                            <input type="url" placeholder="https://example.com/image.jpg" class="image-url-input flex-1 px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                                            <button type="button" onclick="window.pureGemApp.addImageUrlInput()" class="px-4 py-2.5 btn-primary rounded-lg">
+                                                <i class="fas fa-plus"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="flex items-center gap-3 cursor-pointer select-none p-3 rounded-lg" style="border: 1px solid rgba(212, 175, 55, 0.25); background: rgba(212, 175, 55, 0.04);" onclick="window.pureGemApp.toggleSwitch('productShowPrice', 'toggleTrack_addProduct')">
+                                        <div class="relative flex-shrink-0">
+                                            <input type="checkbox" id="productShowPrice" checked class="sr-only">
+                                            <div id="toggleTrack_addProduct" class="w-11 h-6 rounded-full transition-all duration-300" style="background: #EAB308;"></div>
+                                            <div id="toggleThumb_addProduct" class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all duration-300" style="transform: translateX(20px);"></div>
+                                        </div>
+                                        <span class="font-medium text-sm"><i class="fas fa-eye mr-2 icon-gold"></i>Show price to customers</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 mt-8">
+                                <button type="submit" class="btn-primary px-6 py-2.5 rounded-lg">
+                                    <i class="fas fa-floppy-disk mr-2"></i> Save Product
+                                </button>
+                                <button type="button" onclick="window.pureGemApp.resetProductForm()" class="px-6 py-2.5 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-700 transition" style="border-color: rgba(212, 175, 55, 0.3);">
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Categories Tab -->
+                    <section id="adminCategoriesTab" class="admin-content card-bg rounded-xl p-6 shadow-lg" style="display: none;">
+                        <h3 class="text-2xl font-bold mb-6 brand-font"><span class="gradient-text">Manage Categories</span></h3>
+                        <div class="flex flex-col md:flex-row gap-4 mb-6">
+                            <input type="text" id="newCategoryInput" placeholder="New category name" class="flex-1 px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                            <input type="text" id="newCategoryIcon" placeholder="Icon (e.g., fa-laptop)" class="px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                            <button onclick="window.pureGemApp.addAdminCategory()" class="btn-primary px-6 py-2.5 rounded-lg">
+                                <i class="fas fa-circle-plus mr-2"></i> Add
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="adminCategoriesList"></div>
+                    </section>
+
+                    <!-- Users Tab -->
+                    <section id="adminUsersTab" class="admin-content card-bg rounded-xl p-6 shadow-lg" style="display: none;">
+                        <h3 class="text-2xl font-bold mb-6 brand-font"><span class="gradient-text">All Users</span></h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead>
+                                    <tr class="border-b" style="border-color: rgba(212, 175, 55, 0.3);">
+                                        <th class="text-left py-3 px-4">Name</th>
+                                        <th class="text-left py-3 px-4">Email</th>
+                                        <th class="text-left py-3 px-4">Role</th>
+                                        <th class="text-left py-3 px-4">Joined</th>
+                                        <th class="text-left py-3 px-4">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminUsersTable"></tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- Analytics Tab -->
+                    <section id="adminAnalyticsTab" class="admin-content card-bg rounded-xl p-6 shadow-lg" style="display: none;">
+                        <h3 class="text-2xl font-bold mb-6 brand-font"><span class="gradient-text">Analytics Overview</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                            <div class="analytics-card">
+                                <i class="fas fa-boxes-stacked text-3xl mb-3"></i>
+                                <p class="text-sm opacity-90 font-medium">Total Products</p>
+                                <p class="text-3xl font-bold" id="totalProducts">0</p>
+                            </div>
+                            <div class="analytics-card-2">
+                                <i class="fas fa-users text-3xl mb-3"></i>
+                                <p class="text-sm opacity-90 font-medium">Total Users</p>
+                                <p class="text-3xl font-bold" id="totalUsers">0</p>
+                            </div>
+                            <div class="analytics-card-3">
+                                <i class="fas fa-tags text-3xl mb-3"></i>
+                                <p class="text-sm opacity-90 font-medium">Categories</p>
+                                <p class="text-3xl font-bold" id="totalCategories">0</p>
+                            </div>
+                            <div class="analytics-card-4">
+                                <i class="fas fa-eye text-3xl mb-3"></i>
+                                <p class="text-sm opacity-90 font-medium">Total Views</p>
+                                <p class="text-3xl font-bold" id="totalViews">0</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editProductTitle">
+        <div class="modal-content card-bg rounded-2xl p-6 w-full max-w-3xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="editProductTitle" class="text-2xl font-bold brand-font"><span class="gradient-text"><i class="fas fa-pen-to-square mr-2"></i>Edit Product</span></h2>
+                <button onclick="window.pureGemApp.closeModal('editProductModal')" class="text-gray-500 hover:text-gray-700 transition-all p-1 rounded-full hover:bg-yellow-50" aria-label="Close modal">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="gold-divider"></div>
+            <form id="editProductForm" onsubmit="window.pureGemApp.saveEditedProduct(event)" class="mt-4">
+                <input type="hidden" id="editModalProductId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Product Name *</label>
+                        <input type="text" id="editModalName" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Category *</label>
+                        <select id="editModalCategory" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);"></select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Price *</label>
+                        <input type="number" id="editModalPrice" step="0.01" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Original Price (Optional)</label>
+                        <input type="number" id="editModalOriginalPrice" step="0.01" class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Affiliate Link *</label>
+                        <input type="url" id="editModalAffiliateLink" required placeholder="https://example.com/product" class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Description *</label>
+                        <textarea id="editModalDescription" rows="3" required class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium mb-2">Image URLs <span class="text-gray-400 text-xs">(one per line)</span></label>
+                        <textarea id="editModalImages" rows="3" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg" class="w-full px-4 py-2.5 rounded-lg border dark:bg-gray-700 font-mono text-sm" style="border-color: rgba(212, 175, 55, 0.3);"></textarea>
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="flex items-center gap-3 cursor-pointer select-none p-3 rounded-lg" style="border: 1px solid rgba(212, 175, 55, 0.25); background: rgba(212, 175, 55, 0.04);" onclick="window.pureGemApp.toggleSwitch('editModalShowPrice', 'toggleTrack_editModal')">
+                            <div class="relative flex-shrink-0">
+                                <input type="checkbox" id="editModalShowPrice" class="sr-only">
+                                <div id="toggleTrack_editModal" class="w-11 h-6 rounded-full transition-all duration-300" style="background: #D1D5DB;"></div>
+                                <div id="toggleThumb_editModal" class="absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-all duration-300" style="transform: translateX(0px);"></div>
+                            </div>
+                            <span class="font-medium text-sm"><i class="fas fa-eye mr-2 icon-gold"></i>Show price to customers</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="btn-primary px-6 py-2.5 rounded-lg font-semibold">
+                        <i class="fas fa-floppy-disk mr-2"></i> Save Changes
+                    </button>
+                    <button type="button" onclick="window.pureGemApp.closeModal('editProductModal')" class="px-6 py-2.5 rounded-lg border hover:bg-gray-100 dark:hover:bg-gray-700 transition font-medium" style="border-color: rgba(212, 175, 55, 0.3);">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+        <div class="modal-content card-bg rounded-2xl p-8 w-full max-w-md mx-4">
+            <div class="flex justify-between items-start mb-2">
+                <div>
+                    <h2 id="loginTitle" class="text-3xl font-bold gradient-text brand-font">Welcome Back</h2>
+                </div>
+                <button onclick="window.pureGemApp.closeModal('loginModal')" class="text-gray-500 hover:text-gray-700 transition-all p-1 rounded-full hover:bg-yellow-50" aria-label="Close login modal">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="modal-subtitle">Sign in to access your luxury collection</p>
+            <div class="ornament mb-5">&#10022;</div>
+
+            <!-- Social Login -->
+            <div class="social-buttons-container mb-2">
+                <button onclick="window.pureGemApp.handleGoogleLogin()" class="btn-google-official" id="googleLoginBtn" type="button">
+                    <span class="btn-content" style="display: flex; align-items: center; gap: 12px;">
+                        <svg class="google-g-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        </svg>
+                        <span>Continue with Google</span>
+                    </span>
+                </button>
+
+                <button onclick="window.pureGemApp.handleAppleLogin()" class="btn-apple-official" id="appleLoginBtn" type="button">
+                    <span class="btn-content" style="display: flex; align-items: center; gap: 10px;">
+                        <svg class="apple-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" fill="currentColor">
+                            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.2-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.93.21-9.84-1.96-14.75-6.52-3.13-2.73-7.05-7.41-11.74-14.04-5.03-7.08-9.17-15.29-12.41-24.65-3.47-10.11-5.21-19.9-5.21-29.38 0-10.86 2.35-20.22 7.05-28.07 3.69-6.3 8.61-11.28 14.76-14.93 6.15-3.65 12.79-5.51 19.95-5.63 3.92 0 9.05 1.21 15.43 3.59 6.36 2.39 10.45 3.6 12.24 3.6 1.34 0 5.88-1.42 13.57-4.24 7.28-2.62 13.42-3.7 18.45-3.28 13.63 1.1 23.87 6.47 30.68 16.15-12.19 7.39-18.22 17.73-18.1 31 .11 10.34 3.86 18.94 11.23 25.77 3.34 3.17 7.07 5.62 11.22 7.36-.9 2.61-1.85 5.11-2.86 7.51zM119.11 7.24c0 8.1-2.96 15.67-8.86 22.67-7.12 8.32-15.73 13.13-25.07 12.37-.12-.97-.19-2-.19-3.07 0-7.78 3.39-16.1 9.4-22.91 3-3.45 6.82-6.31 11.45-8.6 4.62-2.25 8.99-3.5 13.1-3.71.12 1.08.17 2.17.17 3.24z"/>
+                        </svg>
+                        <span>Continue with Apple</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="social-divider">
+                <span>or</span>
+            </div>
+
+            <!-- Email Login Form -->
+            <form onsubmit="window.pureGemApp.handleLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2"><i class="fas fa-envelope mr-2 icon-gold"></i>Email Address</label>
+                    <input type="email" id="loginEmail" required placeholder="you@example.com"
+                           class="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                </div>
+                <div class="mb-5">
+                    <div class="flex justify-between items-center mb-2">
+                        <label class="block text-sm font-medium"><i class="fas fa-lock mr-2 icon-gold"></i>Password</label>
+                        <a href="#" class="text-xs font-semibold hover:underline" style="color: var(--gold-dark);">Forgot password?</a>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" required placeholder="Enter your password"
+                               class="w-full px-4 py-3 pr-12 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                        <button type="button" onclick="window.pureGemApp.togglePasswordVisibility('loginPassword', this)" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="flex items-center mb-5">
+                    <input type="checkbox" id="rememberMe" class="w-4 h-4 rounded cursor-pointer" style="accent-color: var(--gold-primary);">
+                    <label for="rememberMe" class="ml-2 text-sm cursor-pointer" style="color: var(--text-muted-light);">Remember me</label>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold" style="height: 50px;">
+                    <i class="fas fa-right-to-bracket mr-2"></i> Sign In
+                </button>
+            </form>
+
+            <p class="text-center mt-6 text-sm" style="color: var(--text-muted-light);">
+                New to PURE GEM? 
+                <button onclick="window.pureGemApp.closeModal('loginModal'); window.pureGemApp.showRegisterModal();" class="gradient-text font-bold hover:underline">Create an account</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="registerTitle">
+        <div class="modal-content card-bg rounded-2xl p-8 w-full max-w-md mx-4">
+            <div class="flex justify-between items-start mb-2">
+                <div>
+                    <h2 id="registerTitle" class="text-3xl font-bold gradient-text brand-font">Join PURE GEM</h2>
+                </div>
+                <button onclick="window.pureGemApp.closeModal('registerModal')" class="text-gray-500 hover:text-gray-700 transition-all p-1 rounded-full hover:bg-yellow-50" aria-label="Close register modal">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <p class="modal-subtitle">Begin your journey into timeless luxury</p>
+            <div class="ornament mb-5">&#10022;</div>
+
+            <!-- Social Register -->
+            <div class="social-buttons-container mb-2">
+                <button onclick="window.pureGemApp.handleGoogleLogin()" class="btn-google-official" id="googleRegisterBtn" type="button">
+                    <span class="btn-content" style="display: flex; align-items: center; gap: 12px;">
+                        <svg class="google-g-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        </svg>
+                        <span>Sign up with Google</span>
+                    </span>
+                </button>
+
+                <button onclick="window.pureGemApp.handleAppleLogin()" class="btn-apple-official" id="appleRegisterBtn" type="button">
+                    <span class="btn-content" style="display: flex; align-items: center; gap: 10px;">
+                        <svg class="apple-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 170" fill="currentColor">
+                            <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.2-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.93.21-9.84-1.96-14.75-6.52-3.13-2.73-7.05-7.41-11.74-14.04-5.03-7.08-9.17-15.29-12.41-24.65-3.47-10.11-5.21-19.9-5.21-29.38 0-10.86 2.35-20.22 7.05-28.07 3.69-6.3 8.61-11.28 14.76-14.93 6.15-3.65 12.79-5.51 19.95-5.63 3.92 0 9.05 1.21 15.43 3.59 6.36 2.39 10.45 3.6 12.24 3.6 1.34 0 5.88-1.42 13.57-4.24 7.28-2.62 13.42-3.7 18.45-3.28 13.63 1.1 23.87 6.47 30.68 16.15-12.19 7.39-18.22 17.73-18.1 31 .11 10.34 3.86 18.94 11.23 25.77 3.34 3.17 7.07 5.62 11.22 7.36-.9 2.61-1.85 5.11-2.86 7.51zM119.11 7.24c0 8.1-2.96 15.67-8.86 22.67-7.12 8.32-15.73 13.13-25.07 12.37-.12-.97-.19-2-.19-3.07 0-7.78 3.39-16.1 9.4-22.91 3-3.45 6.82-6.31 11.45-8.6 4.62-2.25 8.99-3.5 13.1-3.71.12 1.08.17 2.17.17 3.24z"/>
+                        </svg>
+                        <span>Sign up with Apple</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="social-divider">
+                <span>or sign up with email</span>
+            </div>
+
+            <form onsubmit="window.pureGemApp.handleRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2"><i class="fas fa-user mr-2 icon-gold"></i>Full Name</label>
+                    <input type="text" id="registerName" required placeholder="John Doe"
+                           class="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-sm font-medium mb-2"><i class="fas fa-envelope mr-2 icon-gold"></i>Email Address</label>
+                    <input type="email" id="registerEmail" required placeholder="you@example.com"
+                           class="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                </div>
+                <div class="mb-5">
+                    <label class="block text-sm font-medium mb-2"><i class="fas fa-lock mr-2 icon-gold"></i>Password</label>
+                    <div class="relative">
+                        <input type="password" id="registerPassword" required minlength="6" placeholder="Minimum 6 characters"
+                               class="w-full px-4 py-3 pr-12 rounded-lg border dark:bg-gray-700" style="border-color: rgba(212, 175, 55, 0.3);">
+                        <button type="button" onclick="window.pureGemApp.togglePasswordVisibility('registerPassword', this)" class="password-toggle">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 rounded-lg font-semibold" style="height: 50px;">
+                    <i class="fas fa-user-plus mr-2"></i> Create Account
+                </button>
+            </form>
+
+            <p class="terms-text">
+                By creating an account, you agree to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            </p>
+
+            <p class="text-center mt-4 text-sm" style="color: var(--text-muted-light);">
+                Already have an account? 
+                <button onclick="window.pureGemApp.closeModal('registerModal'); window.pureGemApp.showLoginModal();" class="gradient-text font-bold hover:underline">Sign in</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalProductName">
+        <div class="modal-content card-bg rounded-2xl p-6 w-full max-w-4xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold gradient-text brand-font" id="modalProductName"></h2>
+                <button onclick="window.pureGemApp.closeModal('productModal')" class="text-gray-500 hover:text-gray-700" aria-label="Close product modal">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="image-slider rounded-xl overflow-hidden bg-gray-100 dark:bg-gray-700">
+                    <div id="modalImageContainer" class="relative">
+                        <img id="modalMainImage" src="" alt="" class="w-full h-80 object-cover">
+                        <button onclick="window.pureGemApp.prevImage()" class="absolute left-2 top-1/2 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-3 rounded-full hover:bg-white dark:hover:bg-gray-800 shadow-lg transition-all" style="border: 1px solid rgba(212, 175, 55, 0.4);" aria-label="Previous image">
+                            <i class="fas fa-chevron-left icon-gold"></i>
+                        </button>
+                        <button onclick="window.pureGemApp.nextImage()" class="absolute right-2 top-1/2 transform -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 p-3 rounded-full hover:bg-white dark:hover:bg-gray-800 shadow-lg transition-all" style="border: 1px solid rgba(212, 175, 55, 0.4);" aria-label="Next image">
+                            <i class="fas fa-chevron-right icon-gold"></i>
+                        </button>
+                        <div class="slider-dots" id="modalSliderDots"></div>
+                    </div>
+                    <div id="modalThumbnails" class="flex gap-2 p-4 overflow-x-auto"></div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-4 mb-4">
+                        <span class="text-4xl font-bold price-text" id="modalProductPrice"></span>
+                        <span class="text-xl text-gray-400 line-through" id="modalProductOriginalPrice"></span>
+                    </div>
+                    <div class="gold-divider"></div>
+                    <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed" id="modalProductDescription"></p>
+                    <div class="flex gap-3 mb-6">
+                        <button onclick="window.pureGemApp.addToWishlistFromModal()" class="flex-1 py-3 rounded-lg border-2 font-medium transition-all hover:shadow-lg" style="border-color: var(--gold-primary); color: var(--gold-dark);">
+                            <i class="fas fa-heart mr-2"></i> Wishlist
+                        </button>
+                        <button onclick="window.pureGemApp.addToCartFromModal()" class="flex-1 py-3 rounded-lg border-2 font-medium transition-all hover:shadow-lg" style="border-color: var(--gold-primary); color: var(--gold-dark);">
+                            <i class="fas fa-shopping-bag mr-2"></i> Add to Bag
+                        </button>
+                    </div>
+                    <a id="modalAffiliateLink" href="" target="_blank" class="block w-full check-price-btn py-4 rounded-lg font-bold text-center text-lg">
+                        <i class="fas fa-arrow-up-right-from-square mr-2"></i> Check the Price Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wishlist Modal -->
+    <div id="wishlistModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="wishlistTitle">
+        <div class="modal-content card-bg rounded-2xl p-6 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="wishlistTitle" class="text-2xl font-bold gradient-text brand-font">
+                    <i class="fas fa-heart mr-2"></i> My Wishlist
+                </h2>
+                <button onclick="window.pureGemApp.closeModal('wishlistModal')" class="text-gray-500 hover:text-gray-700" aria-label="Close wishlist">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="wishlistItems" class="space-y-4"></div>
+            <div id="emptyWishlist" class="text-center py-12">
+                <i class="fas fa-heart text-7xl mb-4 empty-icon"></i>
+                <p class="text-gray-500 text-lg">Your wishlist is empty</p>
+                <p class="text-gray-400 text-sm mt-2">Start adding your favorite luxury items</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+        <div class="modal-content card-bg rounded-2xl p-6 w-full max-w-2xl mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="cartTitle" class="text-2xl font-bold gradient-text brand-font">
+                    <i class="fas fa-shopping-bag mr-2"></i> Shopping Bag
+                </h2>
+                <button onclick="window.pureGemApp.closeModal('cartModal')" class="text-gray-500 hover:text-gray-700" aria-label="Close cart">
+                    <i class="fas fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="space-y-4"></div>
+            <div id="emptyCart" class="text-center py-12">
+                <i class="fas fa-shopping-bag text-7xl mb-4 empty-icon"></i>
+                <p class="text-gray-500 text-lg">Your bag is empty</p>
+                <p class="text-gray-400 text-sm mt-2">Discover our luxury collection</p>
+            </div>
+            <div id="cartSummary" class="mt-6 pt-6" style="display: none; border-top: 1px solid rgba(212, 175, 55, 0.3);">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-lg font-medium">Total:</span>
+                    <span class="text-3xl font-bold price-text" id="cartTotal">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" role="alert" aria-live="polite">
+        <span id="toastMessage"></span>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <h2>PURE GEMS</h2>
+
+            <div class="site-footer-disclaimer">
+                <p><strong>Amazon Associates Disclosure:</strong> As an Amazon Associate, PureGems earns from qualifying purchases. This means that when you click on links to various products on this site and make a purchase, this can result in a commission that is credited to this site. PureGems is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com.</p>
+            </div>
+
+            <div class="site-footer-links">
+                <a href="javascript:void(0)" onclick="window.pureGemApp.openLegal('privacy')">Privacy Policy</a>
+                <a href="javascript:void(0)" onclick="window.pureGemApp.openLegal('terms')">Terms of Service</a>
+                <a href="javascript:void(0)" onclick="window.pureGemApp.openLegal('contact')">Contact Us</a>
+            </div>
+
+            <p class="site-footer-copyright">&copy; 2026 PURE GEMS PREMIUM LUXURY. ALL RIGHTS RESERVED.</p>
+        </div>
+    </footer>
+
+    <!-- Legal Modal -->
+    <div id="legalModal" class="legal-modal-overlay">
+        <div class="legal-modal-content">
+            <button class="legal-modal-close" onclick="window.pureGemApp.closeLegal()" aria-label="Close legal modal">&times;</button>
+            <div id="legalContent"></div>
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <!-- Firebase Config (ES6 Module) -->
+    <script type="module" src="js/firebase-config.js"></script>
+
+    <!-- Main Application (ES6 Module) -->
+    <script type="module" src="js/app.js"></script>
+
+</body>
+</html>
